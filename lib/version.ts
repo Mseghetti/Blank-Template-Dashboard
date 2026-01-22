@@ -6,7 +6,9 @@
  */
 
 export const APP_VERSION = '1.0.7';
-export const APP_NAME = 'Two Dudes OS';
+import { CONFIG } from './config';
+
+export const APP_NAME = CONFIG.app.name;
 export const APP_DESCRIPTION = 'Operations Management System';
 
 // Build info (populated at build time via env vars if needed)

@@ -29,7 +29,7 @@ export function HeroSection() {
         </p>
 
         <p className="text-emerald-100 max-w-2xl mb-8 leading-relaxed">
-          You're the face of Two Dudes Junk Removal. Every job, every client, every dollar starts with you. 
+          You're the face of the company. Every job, every client, every dollar starts with you. 
           This isn't just labor—it's leadership, sales, and service rolled into one.
         </p>
 

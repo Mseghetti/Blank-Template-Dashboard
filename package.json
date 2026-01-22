@@ -1,7 +1,7 @@
 {
-  "name": "two-dudes-os",
-  "version": "1.0.5",
-  "description": "Two Dudes Junk Removal - Operations Management System",
+  "name": "operations-management-system",
+  "version": "1.0.0",
+  "description": "White-label Operations Management System - Customizable for any service business",
   "private": true,
   "scripts": {
     "dev": "next dev",

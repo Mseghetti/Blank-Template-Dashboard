@@ -136,9 +136,8 @@ export default function ScenariosPage() {
   const [runNotes, setRunNotes] = useState('');
   const [submittingRun, setSubmittingRun] = useState(false);
 
-  // Hardcoded org ID for Two Dudes
-  const TWODUDES_ORG_ID = '9785cd7d-595f-4cdf-9bd5-3fe188d0230b';
-  const orgId = profile?.organization_id || TWODUDES_ORG_ID;
+  // Use organization ID from user profile
+  const orgId = profile?.organization_id;
 
   useEffect(() => {
     loadData();

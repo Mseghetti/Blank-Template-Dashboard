@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { VERSION_INFO } from '@/lib/version';
+import { CONFIG } from '@/lib/config';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -228,7 +229,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
               <Link href="/dashboard" className="flex items-center hover:opacity-80 transition-opacity cursor-pointer">
                 <Image
                   src="/images/logo-text.png?v=2"
-                  alt="Two Dudes Junk Removal"
+                  alt={CONFIG.company.name}
                   width={140}
                   height={40}
                   className="h-8 w-auto object-contain"
@@ -237,7 +238,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
               </Link>
               <div className="hidden md:block h-6 w-px bg-slate-700" />
               <span className="hidden md:block text-xs text-slate-400 font-medium tracking-wide">
-                Operations Hub
+                {CONFIG.app.name}
               </span>
             </div>
 
@@ -308,7 +309,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
                   
                   <DropdownMenuItem asChild>
                     <a 
-                      href="mailto:support@twodudesjunk.com" 
+                      href={`mailto:${CONFIG.company.supportEmail}`} 
                       className="cursor-pointer"
                     >
                       <HelpCircle className="w-4 h-4 mr-2" />
@@ -392,7 +393,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
             />
             <div className="fixed inset-y-0 left-0 w-72 max-w-full bg-white shadow-2xl flex flex-col">
               <div className="flex items-center justify-between px-4 py-4 border-b border-slate-200 bg-slate-900">
-                <span className="text-sm font-bold text-white">Two Dudes</span>
+                <span className="text-sm font-bold text-white">{CONFIG.company.shortName}</span>
                 <button
                   type="button"
                   className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"

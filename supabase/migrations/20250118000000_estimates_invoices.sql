@@ -1,5 +1,5 @@
 -- Estimates & Invoices Schema
--- Two Dudes Operating Hub v1.0.4
+-- Operations Management System v1.0.0
 
 -- ============================================
 -- LOAD SIZE PRICE LIST (Reference Data)

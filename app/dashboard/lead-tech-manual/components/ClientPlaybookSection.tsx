@@ -128,7 +128,7 @@ export function ClientPlaybookSection() {
 
             <h4 className="font-semibold text-slate-800 mb-3">Courtesy Call Script</h4>
             <div className="space-y-3">
-              <ScriptBlock label="Intro">Hey, this is [YOUR NAME] with Two Dudes Junk Removal. How are you?!</ScriptBlock>
+              <ScriptBlock label="Intro">Hey, this is [YOUR NAME] with [COMPANY NAME]. How are you?!</ScriptBlock>
               <ScriptBlock label="ETA">Great! We're on the way and we'll be there in ___ to ___ minutes if that works for you.</ScriptBlock>
               <ScriptBlock label="Parking">Is there anywhere in particular we should park when we get there?</ScriptBlock>
               <ScriptBlock label="FMJ Opportunity">Perfect! I just want to let you know we're fully licensed and insured to go anywhere in your home—so if you have anything in the basement, shed, garage, or yard, we'd be happy to take a look at that also.</ScriptBlock>

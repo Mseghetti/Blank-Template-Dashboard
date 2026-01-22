@@ -1,0 +1,14 @@
+date,category,description,amount,notes
+2026-01-15,Fuel,Truck Fuel - Downtown Route,125.50,Regular unleaded
+2026-01-15,Labor,Crew Wages - 3 workers,450.00,8-hour shift
+2026-01-15,Disposal,Landfill Fees,85.25,Mixed waste
+2026-01-16,Fuel,Truck Fuel - Suburban Route,98.75,Diesel
+2026-01-16,Labor,Crew Wages - 2 workers,300.00,8-hour shift
+2026-01-16,Equipment,Tool Rental,75.00,Forklift rental
+2026-01-17,Fuel,Truck Fuel,110.00,Regular unleaded
+2026-01-17,Labor,Crew Wages - 4 workers,600.00,8-hour shift
+2026-01-17,Disposal,Recycling Center Fees,45.50,Recyclable materials
+2026-01-18,Fuel,Truck Fuel,95.00,Diesel
+2026-01-18,Labor,Crew Wages - 3 workers,450.00,8-hour shift
+2026-01-18,Maintenance,Truck Oil Change,65.00,Preventive maintenance
+

@@ -3,9 +3,9 @@
 import { CheckCircle, XCircle, AlertCircle, Smile, Eye, Hand } from 'lucide-react';
 
 const MUST_WEAR = [
-  'Two Dudes Junk Removal polo (provided)',
-  'Two Dudes Junk Removal hoodie (provided)',
-  'Two Dudes Junk Removal hat (provided)',
+  'Company polo (provided)',
+  'Company hoodie (provided)',
+  'Company hat (provided)',
   'Black work pants (not provided—Dickies 874 recommended)',
   'Steel-toe work boots (not provided)',
   'Work gloves (provided, but we recommend buying your own for ~$5)',

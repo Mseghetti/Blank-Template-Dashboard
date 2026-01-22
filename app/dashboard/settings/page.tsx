@@ -738,7 +738,7 @@ export default function SettingsPage() {
                     className="mt-1.5"
                     value={orgForm.name}
                     onChange={(e) => setOrgForm(prev => ({ ...prev, name: e.target.value }))}
-                    placeholder="Two Dudes Junk Removal"
+                    placeholder="Your Company Name"
                   />
                 </div>
                 <div>
@@ -756,7 +756,7 @@ export default function SettingsPage() {
                     className="mt-1.5"
                     value={orgForm.email}
                     onChange={(e) => setOrgForm(prev => ({ ...prev, email: e.target.value }))}
-                    placeholder="info@twodudesjunk.com"
+                    placeholder="info@yourcompany.com"
                   />
                 </div>
                 <div className="md:col-span-2">
@@ -803,7 +803,7 @@ export default function SettingsPage() {
                     className="mt-1.5"
                     value={orgForm.website}
                     onChange={(e) => setOrgForm(prev => ({ ...prev, website: e.target.value }))}
-                    placeholder="https://twodudesjunk.com"
+                    placeholder="https://yourcompany.com"
                   />
                 </div>
               </div>

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { Loader2, Mail, Lock, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { CONFIG } from '@/lib/config';
 
 // Google Icon Component
 const GoogleIcon = () => (
@@ -230,7 +231,7 @@ export default function LoginPage() {
                   Welcome back
                 </h1>
                 <p className="text-white/50 mt-2 text-sm">
-                  Sign in to Two Dudes Operations Hub
+                  Sign in to {CONFIG.app.name}
                 </p>
               </div>
 
@@ -416,7 +417,7 @@ export default function LoginPage() {
           {/* Bottom branding */}
           <div className="mt-8 text-center">
             <p className="text-white/20 text-xs">
-              Two Dudes Junk Removal • Operations Hub
+              {CONFIG.company.name} • {CONFIG.app.name}
             </p>
           </div>
         </div>

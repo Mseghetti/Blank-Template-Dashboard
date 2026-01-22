@@ -1,12 +1,13 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { CONFIG } from '@/lib/config';
 
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'TwoDudes Junk Removal - Operations Management',
-  description: 'Professional junk removal service operations platform',
+  title: `${CONFIG.company.name} - ${CONFIG.company.tagline}`,
+  description: `${CONFIG.company.name} operations management platform`,
   icons: {
     icon: [
       { url: '/favicon-16x16.png?v=2', sizes: '16x16', type: 'image/png' },

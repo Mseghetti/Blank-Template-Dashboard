@@ -82,8 +82,8 @@ const DEFAULT_CONTENT: Record<string, { label: string; type: string; default: st
     { label: 'Phone Pricing Script', type: 'textarea', default: 'Our team is fully trained and fully insured, so you\'ll be in good hands. We handle everything from start to finish. From the photo you gave me, it looks like it\'s going to be between $xxx and $xxx for the full removal. When is a good time for us to come out?' },
   ],
   follow_up_scripts: [
-    { label: 'Same Day Follow-up', type: 'textarea', default: 'Hi [Name], this is [Your Name] from Two Dudes Junk Removal. I\'m just following up on your estimate from earlier today. Do you have any questions I can help answer?' },
-    { label: 'Next Day Follow-up', type: 'textarea', default: 'Hi [Name], this is [Your Name] from Two Dudes. I wanted to check in about your estimate from yesterday. Is there anything I can help clarify?' },
+    { label: 'Same Day Follow-up', type: 'textarea', default: 'Hi [Name], this is [Your Name] from [COMPANY NAME]. I\'m just following up on your estimate from earlier today. Do you have any questions I can help answer?' },
+    { label: 'Next Day Follow-up', type: 'textarea', default: 'Hi [Name], this is [Your Name] from [COMPANY]. I wanted to check in about your estimate from yesterday. Is there anything I can help clarify?' },
     { label: 'Week Later Follow-up', type: 'textarea', default: 'Hi [Name], just wanted to touch base about your junk removal estimate. Your quote is valid for 30 days if you\'d still like to schedule. Let me know if you have any questions!' },
   ],
   dont_take: [

@@ -18,7 +18,7 @@ export function CallScriptSection() {
         </div>
         <div className="p-5">
           <div className="p-4 bg-emerald-50 rounded-lg border border-emerald-200">
-            <p className="text-emerald-800 italic text-lg">"Thank you for calling Two Dudes Junk Removal. How can I make your day better?"</p>
+            <p className="text-emerald-800 italic text-lg">"Thank you for calling [COMPANY NAME]. How can I make your day better?"</p>
           </div>
         </div>
       </div>

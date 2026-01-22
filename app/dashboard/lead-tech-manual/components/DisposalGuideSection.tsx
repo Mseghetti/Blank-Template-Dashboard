@@ -29,7 +29,7 @@ const LOCATIONS = [
     note: 'Hard Stop: 4:10 PM — After this you will be kicked out.',
     mapNote: 'Stop using maps once on property. Check website cameras for line length.',
     services: [
-      { name: 'General Trash / Junk', price: '$100/ton', details: 'Company: Two Dudes, Address: Severn' },
+      { name: 'General Trash / Junk', price: '$100/ton', details: 'Company: [YOUR DISPOSAL COMPANY], Address: [LOCATION]' },
       { name: 'Scrap, Refrigerators, Propane, Paint, Mattresses, Wood', price: '$100/ton', details: 'At second booth, turn right' },
     ],
   },

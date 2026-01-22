@@ -33,14 +33,10 @@ interface Organization {
 }
 
 export default function ImportPage() {
-  // Hardcoded org ID for Two Dudes Junk Removal (from Supabase)
-  const TWODUDES_ORG_ID = '9785cd7d-595f-4cdf-9bd5-3fe188d0230b';
-  
-  const [organizations, setOrganizations] = useState<Organization[]>([
-    { id: TWODUDES_ORG_ID, name: 'Two Dudes Junk Removal' }
-  ]);
-  const [selectedOrgId, setSelectedOrgId] = useState<string>(TWODUDES_ORG_ID);
-  const [newOrgName, setNewOrgName] = useState('Two Dudes Junk Removal');
+  // Organizations will be loaded from database
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
+  const [selectedOrgId, setSelectedOrgId] = useState<string>('');
+  const [newOrgName, setNewOrgName] = useState('');
   const [creatingOrg, setCreatingOrg] = useState(false);
   
   const [cogsFile, setCogsFile] = useState<File | null>(null);
@@ -379,7 +375,7 @@ export default function ImportPage() {
                   If the button doesn't work, run this in <strong>Supabase Dashboard → SQL Editor</strong>:
                 </p>
                 <code className="text-xs bg-white p-2 rounded block overflow-x-auto">
-                  INSERT INTO organizations (name, slug) VALUES ('Two Dudes Junk Removal', 'twodudes') RETURNING id;
+                  INSERT INTO organizations (name, slug) VALUES ('Your Company', 'yourcompany') RETURNING id;
                 </code>
                 <p className="text-xs text-gray-500 mt-2">
                   Then refresh this page.

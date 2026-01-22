@@ -1,0 +1,12 @@
+date,customer_name,phone,contact_method,answered_by,booked,reason_not_booked,followup_1_date,followup_1_outcome,followup_2_date,followup_2_outcome
+2026-01-15,John Smith,5551234567,Phone Call,Sarah,Yes,,,,,
+2026-01-15,Jane Doe,5559876543,Booking Request,Mike,Yes,,,,,
+2026-01-15,Bob Johnson,5555551234,Text,Sarah,No,,2026-01-16,No Answer,2026-01-18,Scheduled
+2026-01-16,Alice Williams,5554443333,Booking Request,Mike,Yes,,,,,
+2026-01-16,Charlie Brown,5552221111,Phone Call,Sarah,No,Price,2026-01-17,Client declined,,
+2026-01-17,Diana Martinez,5556667777,Phone Call,Mike,Yes,,,,,
+2026-01-17,Edward Garcia,5558889999,Booking Request,Sarah,No,,2026-01-18,Voicemail,2026-01-20,Booked
+2026-01-18,Fiona Davis,5553334444,Text,Mike,Yes,,,,,
+2026-01-18,George Rodriguez,5557778888,Phone Call,Sarah,Yes,,,,,
+2026-01-19,Helen Lee,5559990000,Booking Request,Mike,No,No availability,2026-01-22,Scheduled for next week,,
+

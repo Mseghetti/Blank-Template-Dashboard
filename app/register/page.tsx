@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { Loader2, Mail, Lock, User, ArrowRight, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 import { z } from 'zod';
+import { CONFIG } from '@/lib/config';
 
 // Google Icon Component
 const GoogleIcon = () => (
@@ -155,7 +156,7 @@ export default function RegisterPage() {
         throw new Error('Account created. Please check your email to confirm, then sign in.');
       }
 
-      // Step 2: Get the existing organization (Two Dudes Junk Removal)
+      // Step 2: Get the existing organization
       const { data: existingOrg, error: orgFetchError } = await supabase
         .from('organizations')
         .select('id')
@@ -235,7 +236,7 @@ export default function RegisterPage() {
           >
             <div className="inline-flex items-center justify-center lg:justify-start gap-2 px-4 py-2 rounded-full bg-white/[0.08] border border-white/[0.1] backdrop-blur-sm mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-white/60 text-sm">Two Dudes Junk Removal</span>
+              <span className="text-white/60 text-sm">{CONFIG.company.name}</span>
             </div>
             
             <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4">
@@ -283,7 +284,7 @@ export default function RegisterPage() {
                 
                 {/* Header */}
                 <div className="relative text-center mb-6">
-                  <h2 className="text-2xl font-bold text-white">Join Two Dudes</h2>
+                  <h2 className="text-2xl font-bold text-white">Join {CONFIG.company.shortName}</h2>
                   <p className="text-white/50 mt-1 text-sm">Create your employee account</p>
                 </div>
 

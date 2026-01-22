@@ -26,7 +26,7 @@ const PROCEDURES = [
     title: 'Client Doesn\'t Answer Phone',
     icon: Phone,
     steps: [
-      { type: 'script', label: '1. Leave a voicemail:', content: 'Hey this is [NAME] with Two Dudes Junk Removal, just wanted to let you know we are about ___ to ___ minutes away. Please call us back when you get a chance!' },
+      { type: 'script', label: '1. Leave a voicemail:', content: 'Hey this is [NAME] with [COMPANY NAME], just wanted to let you know we are about ___ to ___ minutes away. Please call us back when you get a chance!' },
       { type: 'script', label: '2. Send a text through Workiz:', content: 'Hey! This is [NAME], I just left a voicemail. We\'re about ___ to ___ minutes away. Please give us a call back when you\'re able. We\'ll see you soon!' },
       { type: 'text', content: '3. Head to the job if you\'re within the arrival window' },
     ],

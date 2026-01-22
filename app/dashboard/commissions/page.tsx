@@ -43,9 +43,8 @@ export default function CommissionsPage() {
     return new Date().toISOString().split('T')[0];
   });
 
-  // Hardcoded org ID for Two Dudes
-  const TWODUDES_ORG_ID = '9785cd7d-595f-4cdf-9bd5-3fe188d0230b';
-  const orgId = profile?.organization_id || TWODUDES_ORG_ID;
+  // Use organization ID from user profile
+  const orgId = profile?.organization_id;
 
   // Load crew members when date range changes
   useEffect(() => {

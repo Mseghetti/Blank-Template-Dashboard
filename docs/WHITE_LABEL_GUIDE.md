@@ -178,7 +178,7 @@ git push
 
 ## Files to Review/Customize
 
-These files contain Two Dudes-specific content that should be reviewed:
+These files may contain company-specific content that should be reviewed:
 
 - [ ] `app/dashboard/playbook/*` - Call scripts (customize per customer)
 - [ ] `app/dashboard/lead-tech-manual/*` - Procedures (customize or remove)

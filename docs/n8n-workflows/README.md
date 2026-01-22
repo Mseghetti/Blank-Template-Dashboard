@@ -1,4 +1,4 @@
-# n8n Workflows for Two Dudes OS
+# n8n Workflows for Operations Management System
 
 Automation workflows to track project activity and send notifications.
 

@@ -22,7 +22,7 @@ export function FollowUpSection() {
               <span className="flex-shrink-0 w-8 h-8 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center font-bold">1</span>
               <div>
                 <p className="font-semibold text-slate-900">Thank & Reintroduce</p>
-                <p className="text-slate-600 italic mt-1">"Hi [Customer Name], this is [Your Name] from Two Dudes Junk Removal. I just wanted to thank you again for choosing us yesterday. Do you have a minute?"</p>
+                <p className="text-slate-600 italic mt-1">"Hi [Customer Name], this is [Your Name] from [COMPANY NAME]. I just wanted to thank you again for choosing us yesterday. Do you have a minute?"</p>
               </div>
             </li>
             <li className="flex gap-4">
@@ -85,7 +85,7 @@ export function FollowUpSection() {
         </div>
         <div className="p-5">
           <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
-            <p className="text-slate-700 italic">"Hi, this is Hazel with Two Dudes Junk Removal. I just wanted to follow up after yesterday's service to make sure everything went smoothly. If you'd like to share any feedback, give us a quick call back — and if not, no worries at all. Thanks again for choosing us."</p>
+            <p className="text-slate-700 italic">"Hi, this is [Your Name] with [COMPANY NAME]. I just wanted to follow up after yesterday's service to make sure everything went smoothly. If you'd like to share any feedback, give us a quick call back — and if not, no worries at all. Thanks again for choosing us."</p>
           </div>
         </div>
       </div>
@@ -158,7 +158,7 @@ export function FollowUpSection() {
               <span className="flex-shrink-0 w-8 h-8 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center font-bold">1</span>
               <div>
                 <p className="font-semibold text-slate-900">Warm Opening</p>
-                <p className="text-slate-600 italic mt-1">"Hi [Name], this is [Your Name] from Two Dudes Junk Removal. Our crew stopped by [yesterday/last week] to give you an estimate. Do you have a quick minute?"</p>
+                <p className="text-slate-600 italic mt-1">"Hi [Name], this is [Your Name] from [COMPANY NAME]. Our crew stopped by [yesterday/last week] to give you an estimate. Do you have a quick minute?"</p>
               </div>
             </li>
             <li className="flex gap-4">
@@ -205,19 +205,19 @@ export function FollowUpSection() {
         <div className="p-5 space-y-3">
           <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
             <p className="text-xs font-semibold text-purple-600 uppercase mb-2">Same Day Text</p>
-            <p className="text-purple-800">"Hi [NAME]! Thanks for having Two Dudes out today. Your estimate: $[AMOUNT] for [ITEMS]. Ready when you are—just reply or call to schedule! 🚛"</p>
+            <p className="text-purple-800">"Hi [NAME]! Thanks for having [COMPANY] out today. Your estimate: $[AMOUNT] for [ITEMS]. Ready when you are—just reply or call to schedule! 🚛"</p>
           </div>
           <div className="p-4 bg-indigo-50 rounded-lg border border-indigo-200">
             <p className="text-xs font-semibold text-indigo-600 uppercase mb-2">3-Day Follow-Up</p>
-            <p className="text-indigo-800">"Hi [NAME], this is Two Dudes! Just checking in on your estimate from [DAY]. Any questions? We have openings this week if you're ready to clear that stuff out! 📞"</p>
+            <p className="text-indigo-800">"Hi [NAME], this is [COMPANY]! Just checking in on your estimate from [DAY]. Any questions? We have openings this week if you're ready to clear that stuff out! 📞"</p>
           </div>
           <div className="p-4 bg-pink-50 rounded-lg border border-pink-200">
             <p className="text-xs font-semibold text-pink-600 uppercase mb-2">14-Day Reminder</p>
-            <p className="text-pink-800">"Hi [NAME]! Your Two Dudes estimate is still valid. When you're ready to get those items out, we're here—same-day availability most days. Just text back! 👍"</p>
+            <p className="text-pink-800">"Hi [NAME]! Your [COMPANY] estimate is still valid. When you're ready to get those items out, we're here—same-day availability most days. Just text back! 👍"</p>
           </div>
           <div className="p-4 bg-slate-100 rounded-lg border border-slate-300">
             <p className="text-xs font-semibold text-slate-600 uppercase mb-2">30-Day Final Text</p>
-            <p className="text-slate-700">"Hi [NAME], Two Dudes here—last check-in on your estimate! If timing isn't right, no worries. Keep our number saved for when you need us. Thanks! 🙏"</p>
+            <p className="text-slate-700">"Hi [NAME], [COMPANY] here—last check-in on your estimate! If timing isn't right, no worries. Keep our number saved for when you need us. Thanks! 🙏"</p>
           </div>
         </div>
       </div>
@@ -271,15 +271,15 @@ export function FollowUpSection() {
         <div className="p-5 space-y-3">
           <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
             <p className="text-xs font-semibold text-blue-600 uppercase mb-2">Post-Job Text</p>
-            <p className="text-blue-800">"Hi [NAME]! This is Two Dudes Junk Removal. Just checking in—did everything go well with your pickup? If you have a sec, we'd love a Google review: [LINK]. Thanks for choosing us! 🚛"</p>
+            <p className="text-blue-800">"Hi [NAME]! This is [COMPANY NAME]. Just checking in—did everything go well with your pickup? If you have a sec, we'd love a Google review: [LINK]. Thanks for choosing us! 🚛"</p>
           </div>
           <div className="p-4 bg-violet-50 rounded-lg border border-violet-200">
             <p className="text-xs font-semibold text-violet-600 uppercase mb-2">Lead Follow-Up Text</p>
-            <p className="text-violet-800">"Hi [NAME], this is [YOUR NAME] from Two Dudes! Following up on your junk removal inquiry. Still need help? We have same-day availability. Reply or call [NUMBER] 🚛"</p>
+            <p className="text-violet-800">"Hi [NAME], this is [YOUR NAME] from [COMPANY]! Following up on your inquiry. Still need help? We have same-day availability. Reply or call [NUMBER] 🚛"</p>
           </div>
           <div className="p-4 bg-amber-50 rounded-lg border border-amber-200">
             <p className="text-xs font-semibold text-amber-600 uppercase mb-2">7-Day Final Text</p>
-            <p className="text-amber-800">"Hi [NAME], this is Two Dudes Junk Removal—one last check-in! If you still need junk removal, we're here to help. If the timing isn't right, no worries—just keep us in mind! [NUMBER]"</p>
+            <p className="text-amber-800">"Hi [NAME], this is [COMPANY NAME]—one last check-in! If you still need service, we're here to help. If the timing isn't right, no worries—just keep us in mind! [NUMBER]"</p>
           </div>
         </div>
       </div>

@@ -14,7 +14,7 @@ const EMERGENCIES = [
       'Turn on hazard lights',
       'Engage the parking brake',
       'Assess the damage',
-      'Call for roadside assistance: Rice Tires — tell them you\'re with Two Dudes',
+      'Call for roadside assistance: [YOUR PROVIDER] — tell them you\'re with [COMPANY]',
       'Notify supervisor — report delay and estimated downtime',
     ],
   },
