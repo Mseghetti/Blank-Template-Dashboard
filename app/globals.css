@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Two Dudes Junk Removal - Operations Hub Design System
+  Modern industrial aesthetic with tech-forward touches
+  
+  Primary: Deep Emerald Green #059669 (more grounded than bright green)
+  Accent: Electric Teal #14b8a6 for highlights
+  Neutral: Warm slate tones
+*/
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 248, 250, 252;
+  --background-end-rgb: 241, 245, 249;
+  
+  /* Operations Hub Brand Colors */
+  --ops-primary: #059669;
+  --ops-primary-dark: #047857;
+  --ops-primary-light: #10b981;
+  --ops-accent: #14b8a6;
+  --ops-accent-light: #5eead4;
+  
+  /* Neutral palette - warm slate */
+  --ops-slate-50: #f8fafc;
+  --ops-slate-100: #f1f5f9;
+  --ops-slate-200: #e2e8f0;
+  --ops-slate-300: #cbd5e1;
+  --ops-slate-400: #94a3b8;
+  --ops-slate-500: #64748b;
+  --ops-slate-600: #475569;
+  --ops-slate-700: #334155;
+  --ops-slate-800: #1e293b;
+  --ops-slate-900: #0f172a;
+  
+  /* Status colors */
+  --ops-success: #22c55e;
+  --ops-warning: #f59e0b;
+  --ops-error: #ef4444;
+  --ops-info: #3b82f6;
+  
+  /* Spacing tokens */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+}
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    /* Primary - Deep Emerald */
+    --primary: 160 84% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 20% 95%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 215 20% 95%;
+    --muted-foreground: 215 16% 47%;
+    /* Accent - Teal */
+    --accent: 168 76% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 160 84% 39%;
+    /* Chart colors */
+    --chart-1: 160 84% 39%;
+    --chart-2: 168 76% 42%;
+    --chart-3: 215 20% 65%;
+    --chart-4: 43 96% 56%;
+    --chart-5: 160 60% 55%;
+    --radius: 0.625rem;
+  }
+  
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 160 84% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 168 76% 36%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 160 84% 45%;
+    --chart-1: 160 70% 50%;
+    --chart-2: 168 70% 45%;
+    --chart-3: 215 20% 55%;
+    --chart-4: 43 90% 55%;
+    --chart-5: 160 65% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Card with subtle glassmorphism */
+  .ops-card {
+    @apply bg-white/80 backdrop-blur-sm border border-slate-200/60 rounded-xl shadow-sm;
+    @apply hover:shadow-md hover:border-slate-300/60 transition-all duration-200;
+  }
+  
+  /* Elevated card for emphasis */
+  .ops-card-elevated {
+    @apply bg-white border border-slate-200 rounded-xl shadow-md;
+    @apply hover:shadow-lg transition-shadow duration-200;
+  }
+  
+  /* Metric card with accent border */
+  .ops-metric-card {
+    @apply bg-gradient-to-br from-white to-slate-50/50 border border-slate-200 rounded-xl;
+    @apply shadow-sm hover:shadow-md transition-all duration-200;
+    @apply relative overflow-hidden;
+  }
+  
+  .ops-metric-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-emerald-500 to-teal-500;
+  }
+  
+  /* Primary button with depth */
+  .ops-btn-primary {
+    @apply bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-medium;
+    @apply px-4 py-2 rounded-lg shadow-sm;
+    @apply hover:from-emerald-700 hover:to-emerald-600 hover:shadow-md;
+    @apply active:scale-[0.98] transition-all duration-150;
+  }
+  
+  /* Secondary button */
+  .ops-btn-secondary {
+    @apply bg-slate-100 text-slate-700 font-medium;
+    @apply px-4 py-2 rounded-lg border border-slate-200;
+    @apply hover:bg-slate-200 hover:border-slate-300;
+    @apply active:scale-[0.98] transition-all duration-150;
+  }
+  
+  /* Nav item styling */
+  .ops-nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium;
+    @apply text-slate-600 hover:text-slate-900 hover:bg-slate-100;
+    @apply transition-all duration-150;
+  }
+  
+  .ops-nav-item-active {
+    @apply bg-emerald-50 text-emerald-700 border-l-2 border-emerald-500;
+    @apply hover:bg-emerald-100;
+  }
+  
+  /* Section header */
+  .ops-section-header {
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-400;
+    @apply mb-3 px-3;
+  }
+  
+  /* Input styling */
+  .ops-input {
+    @apply bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm;
+    @apply focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20;
+    @apply placeholder:text-slate-400 transition-all duration-150;
+  }
+  
+  /* Badge variants */
+  .ops-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .ops-badge-success {
+    @apply bg-emerald-100 text-emerald-700;
+  }
+  
+  .ops-badge-warning {
+    @apply bg-amber-100 text-amber-700;
+  }
+  
+  .ops-badge-error {
+    @apply bg-red-100 text-red-700;
+  }
+  
+  .ops-badge-info {
+    @apply bg-blue-100 text-blue-700;
+  }
+  
+  .ops-badge-neutral {
+    @apply bg-slate-100 text-slate-600;
+  }
+  
+  /* Table styling */
+  .ops-table {
+    @apply w-full text-sm;
+  }
+  
+  .ops-table th {
+    @apply text-left text-xs font-semibold uppercase tracking-wider text-slate-500;
+    @apply px-4 py-3 bg-slate-50 border-b border-slate-200;
+  }
+  
+  .ops-table td {
+    @apply px-4 py-3 border-b border-slate-100;
+  }
+  
+  .ops-table tr:hover td {
+    @apply bg-slate-50;
+  }
+  
+  /* Empty state */
+  .ops-empty-state {
+    @apply flex flex-col items-center justify-center py-12 px-6 text-center;
+  }
+  
+  .ops-empty-state-icon {
+    @apply w-16 h-16 mb-4 text-slate-300;
+  }
+  
+  .ops-empty-state-title {
+    @apply text-lg font-semibold text-slate-700 mb-1;
+  }
+  
+  .ops-empty-state-description {
+    @apply text-sm text-slate-500 mb-4 max-w-sm;
+  }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}

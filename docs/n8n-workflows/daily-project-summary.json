@@ -1,0 +1,177 @@
+{
+  "name": "Two Dudes OS - Daily Project Summary",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "daily-cron",
+      "name": "Daily 9am (Mon-Fri)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.github.com/repos/Mseghetti/two-dudes-os/commits",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "since",
+              "value": "={{ $now.minus({days: 1}).toISO() }}"
+            },
+            {
+              "name": "per_page",
+              "value": "100"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "get-commits",
+      "name": "Get Yesterday's Commits",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [450, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "github-token",
+          "name": "GitHub Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const commits = $input.first().json;\n\nif (!Array.isArray(commits) || commits.length === 0) {\n  return {\n    json: {\n      hasCommits: false,\n      summary: 'No commits yesterday.',\n      commitCount: 0\n    }\n  };\n}\n\n// Group commits by author\nconst byAuthor = {};\nfor (const commit of commits) {\n  const author = commit.commit?.author?.name || 'Unknown';\n  if (!byAuthor[author]) {\n    byAuthor[author] = [];\n  }\n  byAuthor[author].push({\n    message: commit.commit?.message?.split('\\n')[0] || 'No message',\n    sha: commit.sha?.substring(0, 7),\n    url: commit.html_url\n  });\n}\n\n// Build summary\nlet summaryText = `📊 **Daily Summary - Two Dudes OS**\\n`;\nsummaryText += `📅 ${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}\\n\\n`;\nsummaryText += `**Total Commits:** ${commits.length}\\n\\n`;\n\nfor (const [author, authorCommits] of Object.entries(byAuthor)) {\n  summaryText += `**${author}** (${authorCommits.length} commits):\\n`;\n  for (const c of authorCommits.slice(0, 5)) {\n    summaryText += `  • ${c.message}\\n`;\n  }\n  if (authorCommits.length > 5) {\n    summaryText += `  ... and ${authorCommits.length - 5} more\\n`;\n  }\n  summaryText += '\\n';\n}\n\n// Slack blocks\nconst slackBlocks = {\n  blocks: [\n    {\n      type: 'header',\n      text: {\n        type: 'plain_text',\n        text: '📊 Daily Summary - Two Dudes OS',\n        emoji: true\n      }\n    },\n    {\n      type: 'section',\n      text: {\n        type: 'mrkdwn',\n        text: `*${commits.length} commits* yesterday`\n      }\n    }\n  ]\n};\n\nfor (const [author, authorCommits] of Object.entries(byAuthor)) {\n  slackBlocks.blocks.push({\n    type: 'section',\n    text: {\n      type: 'mrkdwn',\n      text: `*${author}* (${authorCommits.length}):\\n${authorCommits.slice(0, 3).map(c => `• ${c.message}`).join('\\n')}`\n    }\n  });\n}\n\nslackBlocks.blocks.push({\n  type: 'actions',\n  elements: [\n    {\n      type: 'button',\n      text: {\n        type: 'plain_text',\n        text: 'View Repository',\n        emoji: true\n      },\n      url: 'https://github.com/Mseghetti/two-dudes-os'\n    }\n  ]\n});\n\n// Discord embed\nconst discordEmbed = {\n  embeds: [\n    {\n      title: '📊 Daily Summary - Two Dudes OS',\n      description: `**${commits.length} commits** yesterday`,\n      color: 5025616,\n      fields: Object.entries(byAuthor).map(([author, authorCommits]) => ({\n        name: `${author} (${authorCommits.length})`,\n        value: authorCommits.slice(0, 3).map(c => `• ${c.message}`).join('\\n'),\n        inline: false\n      })),\n      url: 'https://github.com/Mseghetti/two-dudes-os',\n      timestamp: new Date().toISOString()\n    }\n  ]\n};\n\nreturn {\n  json: {\n    hasCommits: true,\n    commitCount: commits.length,\n    summary: summaryText,\n    byAuthor,\n    slackBlocks,\n    discordEmbed\n  }\n};"
+      },
+      "id": "format-summary",
+      "name": "Format Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.hasCommits }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "has-commits",
+      "name": "Has Commits?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.slackBlocks) }}"
+      },
+      "id": "slack-summary",
+      "name": "Slack Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1050, 200],
+      "disabled": true,
+      "notes": "Enable this and set SLACK_WEBHOOK_URL environment variable"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.DISCORD_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.discordEmbed) }}"
+      },
+      "id": "discord-summary",
+      "name": "Discord Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1050, 400],
+      "disabled": true,
+      "notes": "Enable this and set DISCORD_WEBHOOK_URL environment variable"
+    }
+  ],
+  "connections": {
+    "Daily 9am (Mon-Fri)": {
+      "main": [
+        [
+          {
+            "node": "Get Yesterday's Commits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Yesterday's Commits": {
+      "main": [
+        [
+          {
+            "node": "Format Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Summary": {
+      "main": [
+        [
+          {
+            "node": "Has Commits?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Commits?": {
+      "main": [
+        [
+          {
+            "node": "Slack Summary",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Discord Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "Two Dudes OS"
+    },
+    {
+      "name": "Daily Summary"
+    }
+  ]
+}
+

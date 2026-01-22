@@ -1,0 +1,134 @@
+{
+  "name": "Two Dudes OS - GitHub Commit Notifier",
+  "nodes": [
+    {
+      "parameters": {
+        "owner": "Mseghetti",
+        "repository": "two-dudes-os",
+        "events": ["push"]
+      },
+      "id": "github-trigger",
+      "name": "GitHub Push Trigger",
+      "type": "n8n-nodes-base.githubTrigger",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "github-push-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.ref }}",
+              "operation": "contains",
+              "value2": "main"
+            }
+          ]
+        }
+      },
+      "id": "filter-main-branch",
+      "name": "Filter Main Branch",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format the commit data for notification\nconst data = $input.first().json;\n\nconst commits = data.commits || [];\nconst pusher = data.pusher?.name || 'Unknown';\nconst repo = data.repository?.full_name || 'two-dudes-os';\nconst branch = data.ref?.replace('refs/heads/', '') || 'main';\n\n// Build commit list\nlet commitList = '';\nfor (const commit of commits.slice(0, 5)) {\n  const shortSha = commit.id?.substring(0, 7) || '';\n  const message = commit.message?.split('\\n')[0] || 'No message';\n  const url = commit.url || '#';\n  commitList += `• [${shortSha}](${url}) - ${message}\\n`;\n}\n\nif (commits.length > 5) {\n  commitList += `... and ${commits.length - 5} more commits`;\n}\n\n// For Slack\nconst slackMessage = {\n  blocks: [\n    {\n      type: 'header',\n      text: {\n        type: 'plain_text',\n        text: '🚀 New Push to Two Dudes OS',\n        emoji: true\n      }\n    },\n    {\n      type: 'section',\n      fields: [\n        {\n          type: 'mrkdwn',\n          text: `*Pusher:*\\n${pusher}`\n        },\n        {\n          type: 'mrkdwn',\n          text: `*Branch:*\\n${branch}`\n        },\n        {\n          type: 'mrkdwn',\n          text: `*Commits:*\\n${commits.length}`\n        },\n        {\n          type: 'mrkdwn', \n          text: `*Repo:*\\n${repo}`\n        }\n      ]\n    },\n    {\n      type: 'section',\n      text: {\n        type: 'mrkdwn',\n        text: `*Changes:*\\n${commitList}`\n      }\n    },\n    {\n      type: 'actions',\n      elements: [\n        {\n          type: 'button',\n          text: {\n            type: 'plain_text',\n            text: 'View on GitHub',\n            emoji: true\n          },\n          url: data.compare || `https://github.com/${repo}`\n        }\n      ]\n    }\n  ]\n};\n\n// For Discord\nconst discordMessage = {\n  embeds: [\n    {\n      title: '🚀 New Push to Two Dudes OS',\n      color: 5025616,\n      fields: [\n        {\n          name: 'Pusher',\n          value: pusher,\n          inline: true\n        },\n        {\n          name: 'Branch',\n          value: branch,\n          inline: true\n        },\n        {\n          name: 'Commits',\n          value: String(commits.length),\n          inline: true\n        },\n        {\n          name: 'Changes',\n          value: commitList || 'No commits',\n          inline: false\n        }\n      ],\n      url: data.compare || `https://github.com/${repo}`,\n      timestamp: new Date().toISOString()\n    }\n  ]\n};\n\n// Plain text for email\nconst plainText = `\n🚀 New Push to Two Dudes OS\n\nPusher: ${pusher}\nBranch: ${branch}\nCommits: ${commits.length}\n\nChanges:\n${commitList.replace(/\\[|\\]/g, '').replace(/\\(.*?\\)/g, '')}\n\nView: ${data.compare || `https://github.com/${repo}`}\n`;\n\nreturn {\n  json: {\n    pusher,\n    branch,\n    commitCount: commits.length,\n    commits: commits.slice(0, 5),\n    compareUrl: data.compare,\n    slackMessage,\n    discordMessage,\n    plainText\n  }\n};"
+      },
+      "id": "format-message",
+      "name": "Format Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.slackMessage) }}"
+      },
+      "id": "slack-notification",
+      "name": "Slack Notification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [850, 200],
+      "disabled": true,
+      "notes": "Enable this and set SLACK_WEBHOOK_URL environment variable"
+    },
+    {
+      "parameters": {
+        "method": "POST", 
+        "url": "={{ $env.DISCORD_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.discordMessage) }}"
+      },
+      "id": "discord-notification",
+      "name": "Discord Notification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [850, 400],
+      "disabled": true,
+      "notes": "Enable this and set DISCORD_WEBHOOK_URL environment variable"
+    }
+  ],
+  "connections": {
+    "GitHub Push Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter Main Branch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Main Branch": {
+      "main": [
+        [
+          {
+            "node": "Format Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Message": {
+      "main": [
+        [
+          {
+            "node": "Slack Notification",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Discord Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "Two Dudes OS"
+    },
+    {
+      "name": "GitHub"
+    },
+    {
+      "name": "Notifications"
+    }
+  ]
+}
+
